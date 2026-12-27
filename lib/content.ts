@@ -1,0 +1,67 @@
+export const APP_BASE_URL = "https://test-tube-phi.vercel.app";
+export const LOGIN_URL = `${APP_BASE_URL}/login`;
+export type L = readonly [en: string, hi: string];
+const l = (en: string, hi: string): L => [en, hi];
+
+export const t = {
+  nav: [["showcase", l("Showcase", "झलक")], ["exams", l("Exams", "परीक्षाएँ")], ["features", l("Features", "खूबियाँ")], ["pricing", l("Pricing", "कीमत")]] as const,
+  signIn: l("Sign in", "साइन इन"),
+  badge: l("Built for every Indian government exam aspirant", "हर सरकारी परीक्षा के अभ्यर्थी के लिए"),
+  h1: l("Practice like it’s exam day.", "अभ्यास ऐसा, जैसे आज ही परीक्षा हो।"),
+  sub: l("Exam-pattern mock tests and clear score analysis in English and Hindi, on your phone. Start free. Pro from ₹5.", "आपके फ़ोन पर अंग्रेज़ी और हिंदी में परीक्षा-पैटर्न मॉक टेस्ट और स्कोर का साफ़ विश्लेषण। मुफ़्त शुरू करें। प्रो सिर्फ़ ₹5 से।"),
+  start: l("Start free mock", "मुफ़्त मॉक शुरू करें"),
+  install: l("Download app (<1 MB)", "ऐप डाउनलोड करें (<1 MB)"),
+  visits: l("visits so far", "विज़िट अब तक"),
+  showH: l("From choosing an exam to fixing weak topics", "परीक्षा चुनने से कमज़ोर टॉपिक सुधारने तक"),
+  examH: l("Built to cover central and state government exams", "केंद्र और राज्य की सरकारी परीक्षाओं के लिए"),
+  filters: [l("All", "सभी"), l("Live now", "अभी उपलब्ध"), l("Expanding next", "आगे आने वाली")],
+  featH: l("More practice, less friction", "ज़्यादा अभ्यास, कम झंझट"),
+  priceH: l("Start with ₹5, not a big bundle", "बड़े पैकेज से नहीं, ₹5 से शुरू करें"),
+  finalH: l("Your free mock for today is waiting.", "आज का आपका मुफ़्त मॉक तैयार है।"),
+  finalSub: l("One full-length mock, free every day, in English or Hindi.", "हर दिन एक पूरा मॉक मुफ़्त, अंग्रेज़ी या हिंदी में।"),
+  selected: l("Selected plan:", "चुना गया प्लान:"),
+  launch: l("Launch TestTube", "TestTube खोलें"),
+  sample: l("Screens show sample data", "स्क्रीन में नमूना डेटा है"),
+};
+
+export const steps: [L, L][] = [
+  [l("Lock your exam", "अपनी परीक्षा चुनें"), l("Switch target exam any time. See today’s mocks left; the limit resets at midnight IST.", "कभी भी परीक्षा बदलें। आज के बचे मॉक देखें; सीमा रात 12 बजे (IST) रीसेट होती है।")],
+  [l("Take a focused mock", "पूरे ध्यान से मॉक दें"), l("A sticky timer, one question and its options. No scrolling, no clutter.", "स्थिर टाइमर, एक प्रश्न और उसके विकल्प। न स्क्रॉल, न भटकाव।")],
+  [l("Know what to study next", "जानें आगे क्या पढ़ना है"), l("Score, section strengths, weak topics and step-by-step solutions. Full analysis is part of Pro.", "स्कोर, सेक्शन की ताकत, कमज़ोर टॉपिक और चरण-दर-चरण हल। पूरा विश्लेषण प्रो में है।")],
+];
+
+export const liveExams: L[] = [l("SSC GD Constable", "SSC GD कांस्टेबल"), l("SSC MTS", "SSC MTS"), l("DSSSB Peon/MTS", "DSSSB चपरासी/MTS")];
+export const nextExams: L[] = [l("Railways RRB", "रेलवे RRB"), l("Banking", "बैंकिंग"), l("Police", "पुलिस"), l("State Boards", "राज्य बोर्ड"), l("Teaching", "शिक्षक भर्ती")];
+
+export const features: [L, L][] = [
+  [l("5 mock tests a day", "रोज़ 5 मॉक टेस्ट"), l("Pro gives you five full mocks daily. Free users build the habit with one.", "प्रो में रोज़ पाँच पूरे मॉक। मुफ़्त में एक मॉक से आदत बनाएँ।")],
+  [l("Truly bilingual", "सच में द्विभाषी"), l("One tap switches English and Hindi on every screen.", "हर स्क्रीन पर एक टैप में अंग्रेज़ी या हिंदी।")],
+  [l("Real exam timer & pattern", "असली परीक्षा जैसा टाइमर और पैटर्न"), l("Sectional timers, negative marking, and bilingual toggle just like the real CBT.", "असली CBT जैसे सेक्शन टाइमर, नेगेटिव मार्किंग और भाषा बदलने का विकल्प।")],
+  [l("₹5 instant top-up", "₹5 में तुरंत टॉप-अप"), l("Pro users who finish 5 mocks get 5 more for the same day.", "5 मॉक पूरे करने वाले प्रो यूज़र उसी दिन 5 और पाएँ।")],
+  [l("Installs under 1 MB", "1 MB से कम में इंस्टॉल"), l("Full-screen app on Android, iPhone and desktop. No app store needed.", "Android, iPhone और डेस्कटॉप पर फ़ुल-स्क्रीन ऐप। ऐप स्टोर की ज़रूरत नहीं।")],
+];
+
+export const plans = [
+  { name: l("Quick Try", "आज़माकर देखें"), price: 5, per: l("1 day", "1 दिन"), note: l("Try Pro before committing.", "लंबा प्लान लेने से पहले प्रो आज़माएँ।") },
+  { name: l("Popular Monthly", "लोकप्रिय मासिक"), price: 51, per: l("30 days", "30 दिन"), note: l("For active exam-season preparation.", "परीक्षा के मौसम की तैयारी के लिए।") },
+  { name: l("Best Value Yearly", "सबसे किफ़ायती सालाना"), price: 599, per: l("1 year", "1 साल"), note: l("For multiple exam cycles.", "कई परीक्षा चक्रों की तैयारी के लिए।") },
+];
+export const free = l("Free forever: 1 full-length mock a day and a basic score summary.", "हमेशा मुफ़्त: रोज़ 1 पूरा मॉक और साधारण स्कोर सारांश।");
+export const topup = l("Pro Extra Mocks: +5 today for ₹5, valid till 12 AM IST.", "प्रो एक्स्ट्रा मॉक: ₹5 में आज 5 और, रात 12 बजे (IST) तक मान्य।");
+
+const yes = l("Included", "शामिल"), no = l("Locked", "लॉक"), on = l("Unlocked", "अनलॉक");
+export const compare: [L, L, L][] = [
+  [l("Daily mocks", "रोज़ के मॉक"), l("1", "1"), l("5 (+5 for ₹5)", "5 (₹5 में +5)")],
+  [l("Timed mocks (EN / HI)", "टाइमर वाले मॉक (EN / HI)"), yes, yes],
+  [l("Score, accuracy, history", "स्कोर, सटीकता, इतिहास"), yes, yes],
+  [l("Step-by-step solutions", "चरण-दर-चरण हल"), no, on],
+  [l("Section and weak-topic analysis", "सेक्शन और कमज़ोर टॉपिक विश्लेषण"), no, on],
+  [l("Progress comparison", "पिछले प्रयास से तुलना"), no, on],
+  [l("Instant retry", "तुरंत दोबारा प्रयास"), no, on],
+];
+
+export const installSteps: { device: string; steps: L[] }[] = [
+  { device: "Android", steps: [l("Open TestTube in Chrome.", "Chrome में TestTube खोलें।"), l("Tap the ⋮ menu.", "⋮ मेन्यू पर टैप करें।"), l("Choose “Install app” or “Add to Home screen”.", "“Install app” या “Add to Home screen” चुनें।")] },
+  { device: "iPhone", steps: [l("Open TestTube in Safari.", "Safari में TestTube खोलें।"), l("Tap the Share button.", "Share बटन पर टैप करें।"), l("Choose “Add to Home Screen”, then “Add”.", "“Add to Home Screen” चुनें, फिर “Add”।")] },
+  { device: "Desktop", steps: [l("Open TestTube in Chrome or Edge.", "Chrome या Edge में TestTube खोलें।"), l("Click the install icon in the address bar.", "एड्रेस बार में इंस्टॉल आइकन पर क्लिक करें।"), l("Confirm with “Install”.", "“Install” दबाकर पुष्टि करें।")] },
+];
