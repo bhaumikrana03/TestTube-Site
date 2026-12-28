@@ -1,8 +1,14 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
-import { steps, t, liveExams, nextExams } from "@/lib/content";
+import { steps, t, nextExams } from "@/lib/content";
 import { T, useLang } from "./BilingualText";
+
+const showcaseExams: [string, string][] = [
+  ["SSC", "एसएससी (SSC)"],
+  ["Railways RRB", "रेलवे (Railways RRB)"],
+  ["Police", "पुलिस (Police)"],
+];
 
 function Dashboard() {
   const { lang } = useLang();
@@ -11,18 +17,20 @@ function Dashboard() {
   return (
     <div className="space-y-3">
       <p className="font-bold">{["Target exam", "लक्ष्य परीक्षा"][lang]}</p>
-      {liveExams.map((e, i) => (
+      {showcaseExams.map((e, i) => (
         <button
           key={e[0]}
           onClick={() => setExam(i)}
           aria-pressed={exam === i}
-          className={`block w-full rounded-xl border p-3 text-left ${exam === i ? "border-red bg-blush text-red" : "border-zinc-200"}`}
+          className={`block w-full rounded-xl border p-3 text-left font-medium ${
+            exam === i ? "border-red bg-blush text-red" : "border-zinc-200 bg-white"
+          }`}
         >
           {e[lang]}
         </button>
       ))}
       <p className="text-[11px] text-zinc-500">
-        {["More all-India exams coming next", "और अखिल भारतीय परीक्षाएँ जल्द"][lang]} ({nextExams.length}+)
+        {["More central & state exams included", "अन्य केंद्र व राज्य परीक्षाएँ शामिल"][lang]} ({nextExams.length}+)
       </p>
       <button onClick={() => setPro(!pro)} className="w-full rounded-xl bg-zinc-900 p-4 text-left text-white">
         <span className="text-3xl font-bold">{pro ? "5/5" : "1/1"}</span> {pro ? "Pro" : ["Free", "मुफ़्त"][lang]}
@@ -56,7 +64,9 @@ function Mock() {
           key={n}
           onClick={() => setPick(i)}
           aria-pressed={pick === i}
-          className={`block w-full rounded-xl border p-3 text-left ${pick === i ? "border-red bg-red text-white" : "border-zinc-200"}`}
+          className={`block w-full rounded-xl border p-3 text-left ${
+            pick === i ? "border-red bg-red text-white" : "border-zinc-200 bg-white"
+          }`}
         >
           {"ABCD"[i]}. {n}
         </button>
@@ -67,52 +77,119 @@ function Mock() {
 
 function Score() {
   const { lang } = useLang();
-  const bars: [string, string, number][] = [
-    ["Reasoning (strongest)", "रीज़निंग (सबसे मज़बूत)", 88],
-    ["Maths (weakest)", "गणित (सबसे कमज़ोर)", 46],
-    ["Topic: Percentage", "टॉपिक: प्रतिशत", 33],
+  const [qIdx, setQIdx] = useState(0);
+
+  const sections: [string, string, number][] = [
+    ["Reasoning", "रीज़निंग", 88],
+    ["General Awareness", "सामान्य ज्ञान", 74],
+    ["Mathematics", "गणित", 46],
   ];
+
+  const reviews = [
+    {
+      tag: ["Q4 · Correct", "प्र.4 · सही"][lang],
+      ok: true,
+      q: ["15% of 240 = ?", "240 का 15% = ?"][lang],
+      sol: ["10% = 24, 5% = 12 → 15% = 36.", "10% = 24, 5% = 12 → 15% = 36।"][lang],
+    },
+    {
+      tag: ["Q7 · Wrong", "प्र.7 · गलत"][lang],
+      ok: false,
+      q: ["Speed = 60 km/h in m/s?", "60 किमी/घंटा = ? मी/से"][lang],
+      sol: ["Multiply by 5/18 → 16.67 m/s.", "5/18 से गुणा करें → 16.67 मी/से।"][lang],
+    },
+  ];
+
+  const cur = reviews[qIdx];
+
   return (
-    <div className="space-y-3">
-      <svg viewBox="0 0 100 100" className="mx-auto w-28" role="img" aria-label="Sample score 72%">
-        <circle cx="50" cy="50" r="42" fill="none" stroke="#eee" strokeWidth="9" />
-        <motion.circle
-          cx="50"
-          cy="50"
-          r="42"
-          fill="none"
-          stroke="#C63031"
-          strokeWidth="9"
-          strokeLinecap="round"
-          strokeDasharray={263.89}
-          transform="rotate(-90 50 50)"
-          initial={{ strokeDashoffset: 263.89 }}
-          animate={{ strokeDashoffset: 73.89 }}
-          transition={{ duration: 1 }}
-        />
-        <text x="50" y="57" textAnchor="middle" fontSize="20" fontWeight="700">
-          72%
-        </text>
-      </svg>
-      {bars.map(([en, hi, v]) => (
-        <div key={en}>
-          <div className="flex justify-between text-[11px]">
-            <span>{[en, hi][lang]}</span>
-            <span>{v}%</span>
-          </div>
-          <div className="h-1.5 rounded bg-zinc-100">
-            <motion.div
-              className="h-full origin-left rounded bg-red"
-              style={{ width: `${v}%` }}
-              initial={{ scaleX: 0 }}
-              animate={{ scaleX: 1 }}
+    <div className="space-y-2.5">
+      {/* 1. Performance Insight */}
+      <div className="rounded-xl border border-zinc-200 bg-white p-2.5">
+        <p className="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-zinc-500">
+          {["Performance Insight", "परफ़ॉर्मेंस इनसाइट"][lang]}
+        </p>
+        <div className="flex items-center gap-3">
+          <svg viewBox="0 0 100 100" className="h-16 w-16 shrink-0" role="img" aria-label="Sample score 72%">
+            <circle cx="50" cy="50" r="42" fill="none" stroke="#eee" strokeWidth="10" />
+            <motion.circle
+              cx="50"
+              cy="50"
+              r="42"
+              fill="none"
+              stroke="#C63031"
+              strokeWidth="10"
+              strokeLinecap="round"
+              strokeDasharray={263.89}
+              transform="rotate(-90 50 50)"
+              initial={{ strokeDashoffset: 263.89 }}
+              animate={{ strokeDashoffset: 73.89 }}
+              transition={{ duration: 1 }}
             />
+            <text x="50" y="57" textAnchor="middle" fontSize="22" fontWeight="700">
+              72%
+            </text>
+          </svg>
+          <div className="space-y-1 text-[11px]">
+            <p className="font-semibold text-zinc-900">
+              {["Accuracy: 78%", "सटीकता: 78%"][lang]}
+            </p>
+            <p className="text-zinc-500">
+              {["Focus next: Percentage", "अगला फोकस: प्रतिशत"][lang]}
+            </p>
           </div>
         </div>
-      ))}
-      <p className="rounded-xl bg-blush p-3 text-[12px]">
-        {["Solution: 10% of 240 = 24, 5% = 12, so 15% = 36.", "हल: 240 का 10% = 24, 5% = 12, इसलिए 15% = 36।"][lang]}
-      </p>
+      </div>
+
+      {/* 2. Section-Wise Performance */}
+      <div className="rounded-xl border border-zinc-200 bg-white p-2.5 space-y-2">
+        <p className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">
+          {["Section-Wise Performance", "सेक्शन-वार परफ़ॉर्मेंस"][lang]}
+        </p>
+        {sections.map(([en, hi, v]) => (
+          <div key={en}>
+            <div className="flex justify-between text-[11px]">
+              <span>{[en, hi][lang]}</span>
+              <span className="font-semibold">{v}%</span>
+            </div>
+            <div className="mt-0.5 h-1.5 rounded bg-zinc-100">
+              <motion.div
+                className="h-full origin-left rounded bg-red"
+                style={{ width: `${v}%` }}
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+              />
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* 3. Question Review with Solutions */}
+      <div className="rounded-xl border border-red/20 bg-blush p-2.5 space-y-1.5">
+        <div className="flex items-center justify-between gap-1">
+          <p className="text-[10px] font-bold uppercase tracking-wider text-red">
+            {["Question Review & Solutions", "प्रश्न समीक्षा और हल"][lang]}
+          </p>
+          <div className="flex gap-1">
+            {[0, 1].map((idx) => (
+              <button
+                key={idx}
+                onClick={() => setQIdx(idx)}
+                className={`rounded-md px-1.5 py-0.5 text-[10px] font-semibold ${
+                  qIdx === idx ? "bg-red text-white" : "bg-white text-zinc-600"
+                }`}
+              >
+                {idx === 0 ? "Q4" : "Q7"}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="flex items-center justify-between text-[11px] font-semibold">
+          <span>{cur.q}</span>
+          <span className={cur.ok ? "text-emerald-700" : "text-red"}>{cur.tag}</span>
+        </div>
+        <p className="text-[11px] leading-snug text-zinc-700">{cur.sol}</p>
+      </div>
     </div>
   );
 }
@@ -122,7 +199,7 @@ const screens = [Dashboard, Mock, Score];
 function Phone({ i }: { i: number }) {
   const S = screens[i];
   return (
-    <div className="mx-auto min-h-[560px] w-full max-w-[300px] sm:max-w-[340px] md:max-w-[280px] rounded-[44px] border-[8px] border-zinc-900 bg-zinc-100 ring-1 ring-white/15 p-4 pt-10 text-[13px] text-zinc-900 shadow-[0_24px_60px_-28px_rgba(0,0,0,.65)]">
+    <div className="mx-auto min-h-[540px] w-full max-w-[300px] sm:max-w-[340px] md:max-w-[290px] rounded-[44px] border-[8px] border-zinc-900 bg-zinc-100 ring-1 ring-white/15 p-4 pt-9 text-[13px] text-zinc-900 shadow-[0_24px_60px_-28px_rgba(0,0,0,.65)]">
       <AnimatePresence mode="wait">
         <motion.div
           key={i}
@@ -150,11 +227,11 @@ export default function ScrollPhoneShowcase() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   useMotionValueEvent(scrollYProgress, "change", (p) => setStep(Math.min(2, Math.floor(p * 3))));
   return (
-    <section id="showcase" className="py-24">
+    <section id="showcase" className="py-12 md:py-16">
       <h2 className="mx-auto max-w-2xl px-5 text-center text-3xl font-bold tracking-tight md:text-5xl">
         <T v={t.showH} />
       </h2>
-      <p className="mt-3 text-center text-xs text-mute">
+      <p className="mt-2.5 text-center text-xs text-mute">
         <T v={t.sample} />
       </p>
       <div ref={ref} className="hidden h-[300vh] md:block">
@@ -184,20 +261,22 @@ export default function ScrollPhoneShowcase() {
           </div>
         </div>
       </div>
-      <div className="mt-8 px-4 md:hidden">
+      <div className="mt-6 px-4 md:hidden">
         <div className="mx-auto grid max-w-sm grid-cols-3 gap-2">
           {short.map((x, i) => (
             <button
               key={i}
               onClick={() => setTab(i)}
               aria-pressed={tab === i}
-              className={`min-h-[44px] rounded-full border text-sm ${tab === i ? "border-red bg-red text-white" : "border-line"}`}
+              className={`min-h-[44px] rounded-full border text-sm ${
+                tab === i ? "border-red bg-red text-white" : "border-line"
+              }`}
             >
               {x}
             </button>
           ))}
         </div>
-        <div className="mx-auto my-5 min-h-28 max-w-sm text-center">
+        <div className="mx-auto my-4 min-h-24 max-w-sm text-center">
           <h3 className="text-xl font-semibold">
             <T v={steps[tab][0]} />
           </h3>
