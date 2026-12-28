@@ -27,7 +27,7 @@ export const t = {
 export const steps: [L, L][] = [
   [l("Lock your exam", "अपनी परीक्षा चुनें"), l("Switch target exam any time. See today’s mocks left; the limit resets at midnight IST.", "कभी भी परीक्षा बदलें। आज के बचे मॉक देखें; सीमा रात 12 बजे (IST) रीसेट होती है।")],
   [l("Take a focused mock", "पूरे ध्यान से मॉक दें"), l("A sticky timer, one question and its options. No scrolling, no clutter.", "स्थिर टाइमर, एक प्रश्न और उसके विकल्प। न स्क्रॉल, न भटकाव।")],
-  [l("Know what to study next", "जानें आगे क्या पढ़ना है"), l("Score, section strengths, weak topics and step-by-step solutions. Full analysis is part of Pro.", "स्कोर, सेक्शन की ताकत, कमज़ोर टॉपिक और चरण-दर-चरण हल। पूरा विश्लेषण प्रो में है।")],
+  [l("Know what to study next", "जानें आगे क्या पढ़ना है"), l("Performance insight, section-wise performance, and question review with step-by-step solutions.", "परफ़ॉर्मेंस इनसाइट, सेक्शन-वार प्रदर्शन और चरण-दर-चरण हल के साथ प्रश्न समीक्षा।")],
 ];
 
 export const liveExams: L[] = [l("SSC GD Constable", "SSC GD कांस्टेबल"), l("SSC MTS", "SSC MTS"), l("DSSSB Peon/MTS", "DSSSB चपरासी/MTS")];
@@ -35,6 +35,9 @@ export const nextExams: L[] = [l("Railways RRB", "रेलवे RRB"), l("Bank
 
 export const features: [L, L][] = [
   [l("5 mock tests a day", "रोज़ 5 मॉक टेस्ट"), l("Pro gives you five full mocks daily. Free users build the habit with one.", "प्रो में रोज़ पाँच पूरे मॉक। मुफ़्त में एक मॉक से आदत बनाएँ।")],
+  [l("Performance insight", "परफ़ॉर्मेंस इनसाइट"), l("Instant score, accuracy percentage, and weak-topic highlights right after you submit.", "मॉक सबमिट करते ही तुरंत स्कोर, सटीकता प्रतिशत और कमज़ोर टॉपिक की पहचान।")],
+  [l("Section-wise performance", "सेक्शन-वार परफ़ॉर्मेंस"), l("Clear breakdown across Maths, Reasoning, GK, and English/Hindi to spot strong and weak subjects.", "गणित, रीज़निंग, सामान्य ज्ञान और अंग्रेज़ी/हिंदी में अलग-अलग प्रदर्शन देखकर मज़बूत व कमज़ोर विषय जानें।")],
+  [l("Question review with solutions", "हल सहित प्रश्न समीक्षा"), l("Revisit every attempted, skipped, and wrong question with clear step-by-step bilingual solutions.", "हर हल किए, छोड़े और गलत प्रश्न को अंग्रेज़ी व हिंदी में चरण-दर-चरण हल के साथ दोबारा देखें।")],
   [l("Truly bilingual", "सच में द्विभाषी"), l("One tap switches English and Hindi on every screen.", "हर स्क्रीन पर एक टैप में अंग्रेज़ी या हिंदी।")],
   [l("Real exam timer & pattern", "असली परीक्षा जैसा टाइमर और पैटर्न"), l("Sectional timers, negative marking, and bilingual toggle just like the real CBT.", "असली CBT जैसे सेक्शन टाइमर, नेगेटिव मार्किंग और भाषा बदलने का विकल्प।")],
   [l("₹5 instant top-up", "₹5 में तुरंत टॉप-अप"), l("Pro users who finish 5 mocks get 5 more for the same day.", "5 मॉक पूरे करने वाले प्रो यूज़र उसी दिन 5 और पाएँ।")],
@@ -51,8 +54,7 @@ export const topup = l("Pro Extra Mocks: +5 today for ₹5, valid till 12 AM IST
 
 const yes = l("Included", "शामिल"), no = l("Locked", "लॉक"), on = l("Unlocked", "अनलॉक");
 export const compare: [L, L, L][] = [
-  [l("Daily mocks", "रोज़ के मॉक"), l("1", "1"), l("5 (+5 for ₹5)", "5 (₹5 में +5)")],
-  [l("Timed mocks (EN / HI)", "टाइमर वाले मॉक (EN / HI)"), yes, yes],
+[l("Daily mocks", "रोज़ के मॉक"), l("1 / day", "1 / दिन"), l("5 / day (+5 for ₹5)", "5 / दिन (₹5 में +5)")],  [l("Timed mocks (EN / HI)", "टाइमर वाले मॉक (EN / HI)"), yes, yes],
   [l("Score, accuracy, history", "स्कोर, सटीकता, इतिहास"), yes, yes],
   [l("Step-by-step solutions", "चरण-दर-चरण हल"), no, on],
   [l("Section and weak-topic analysis", "सेक्शन और कमज़ोर टॉपिक विश्लेषण"), no, on],
