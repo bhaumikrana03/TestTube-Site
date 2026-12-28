@@ -10,15 +10,16 @@ export const t = {
   h1: l("Practice like it’s exam day.", "अभ्यास ऐसा, जैसे आज ही परीक्षा हो।"),
   sub: l("Exam-pattern mock tests and clear score analysis in English and Hindi, on your phone. Start free. Pro from ₹5.", "आपके फ़ोन पर अंग्रेज़ी और हिंदी में परीक्षा-पैटर्न मॉक टेस्ट और स्कोर का साफ़ विश्लेषण। मुफ़्त शुरू करें। प्रो सिर्फ़ ₹5 से।"),
   start: l("Start free mock", "मुफ़्त मॉक शुरू करें"),
-  install: l("Download app (<1 MB)", "ऐप डाउनलोड करें (<1 MB)"),
+  install: l("Download Now", "अभी डाउनलोड करें"),
   visits: l("visits so far", "विज़िट अब तक"),
   showH: l("From choosing an exam to fixing weak topics", "परीक्षा चुनने से कमज़ोर टॉपिक सुधारने तक"),
   examH: l("Built to cover central and state government exams", "केंद्र और राज्य की सरकारी परीक्षाओं के लिए"),
   filters: [l("All", "सभी"), l("Live now", "अभी उपलब्ध"), l("Expanding next", "आगे आने वाली")],
   featH: l("More practice, less friction", "ज़्यादा अभ्यास, कम झंझट"),
   priceH: l("Start with ₹5, not a big bundle", "बड़े पैकेज से नहीं, ₹5 से शुरू करें"),
+  faqH: l("Common questions", "अक्सर पूछे जाने वाले सवाल"),
   finalH: l("Your free mock for today is waiting.", "आज का आपका मुफ़्त मॉक तैयार है।"),
-  finalSub: l("One full-length mock, free every day, in English or Hindi.", "हर दिन एक पूरा मॉक मुफ़्त, अंग्रेज़ी या हिंदी में।"),
+  finalSub: l("Sign in with Google in seconds. No credit card, no auto-renewal.", "गूगल से सेकंडों में साइन इन करें। कोई कार्ड नहीं, कोई ऑटो-रिन्यूअल नहीं।"),
   selected: l("Selected plan:", "चुना गया प्लान:"),
   launch: l("Launch TestTube", "TestTube खोलें"),
   sample: l("Screens show sample data", "स्क्रीन में नमूना डेटा है"),
@@ -54,12 +55,32 @@ export const topup = l("Pro Extra Mocks: +5 today for ₹5, valid till 12 AM IST
 
 const yes = l("Included", "शामिल"), no = l("Locked", "लॉक"), on = l("Unlocked", "अनलॉक");
 export const compare: [L, L, L][] = [
-[l("Daily mocks", "रोज़ के मॉक"), l("1 / day", "1 / दिन"), l("5 / day (+5 for ₹5)", "5 / दिन (₹5 में +5)")],  [l("Timed mocks (EN / HI)", "टाइमर वाले मॉक (EN / HI)"), yes, yes],
+  [l("Daily mocks", "रोज़ के मॉक"), l("1 / day", "1 / दिन"), l("5 / day (+5 for ₹5)", "5 / दिन (₹5 में +5)")],
+  [l("Timed mocks (EN / HI)", "टाइमर वाले मॉक (EN / HI)"), yes, yes],
   [l("Score, accuracy, history", "स्कोर, सटीकता, इतिहास"), yes, yes],
   [l("Step-by-step solutions", "चरण-दर-चरण हल"), no, on],
   [l("Section and weak-topic analysis", "सेक्शन और कमज़ोर टॉपिक विश्लेषण"), no, on],
   [l("Progress comparison", "पिछले प्रयास से तुलना"), no, on],
   [l("Instant retry", "तुरंत दोबारा प्रयास"), no, on],
+];
+
+export const faqs: [L, L][] = [
+  [
+    l("Will Pro auto-renew or deduct money automatically?", "क्या प्रो प्लान अपने-आप रिन्यू होगा या पैसे कटेंगे?"),
+    l("Never. Every Pro plan is a one-time payment. When your plan expires, your account simply returns to the Free tier with zero recurring charges.", "बिल्कुल नहीं। हर प्रो प्लान वन-टाइम पेमेंट है। प्लान खत्म होने पर आपका अकाउंट अपने-आप मुफ़्त प्लान पर लौट आता है, कोई अतिरिक्त शुल्क नहीं कटता।"),
+  ],
+  [
+    l("Can I switch between English and Hindi during a mock?", "क्या मैं मॉक टेस्ट के बीच में अंग्रेज़ी और हिंदी बदल सकता हूँ?"),
+    l("Yes. You can switch between English and Hindi at any time with one tap—on the dashboard, during a live test, and while reading solutions.", "हाँ। आप डैशबोर्ड, लाइव टेस्ट और हल पढ़ते समय कभी भी एक टैप में अंग्रेज़ी और हिंदी के बीच स्विच कर सकते हैं।"),
+  ],
+  [
+    l("When does the daily mock limit reset?", "रोज़ के मॉक टेस्ट की सीमा कब रीसेट होती है?"),
+    l("Daily limits reset every night at 12:00 AM IST. Free accounts get 1 full mock every day; Pro accounts get 5, with an optional +5 same-day top-up for ₹5.", "रोज़ की सीमा हर रात 12:00 बजे (IST) रीसेट होती है। मुफ़्त यूज़र को रोज़ 1 और प्रो यूज़र को 5 मॉक मिलते हैं, और ज़रूरत पड़ने पर ₹5 में उसी दिन 5 अतिरिक्त मॉक ले सकते हैं।"),
+  ],
+  [
+    l("Do I need the Play Store to install TestTube?", "क्या TestTube इंस्टॉल करने के लिए Play Store ज़रूरी है?"),
+    l("No. TestTube installs straight from Chrome or Safari in under 1 MB and opens full-screen on your home screen like a regular app.", "नहीं। TestTube सीधे Chrome या Safari से 1 MB से कम में इंस्टॉल हो जाता है और आपके होम स्क्रीन पर सामान्य ऐप की तरह फ़ुल-स्क्रीन खुलता है।"),
+  ],
 ];
 
 export const installSteps: { device: string; steps: L[] }[] = [

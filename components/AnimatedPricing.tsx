@@ -2,9 +2,8 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Check, Lock } from "lucide-react";
-import { compare, free, plans, t, topup, LOGIN_URL } from "@/lib/content";
+import { compare, free, plans, t, topup } from "@/lib/content";
 import { T, useLang } from "./BilingualText";
-import MagneticButton from "./MagneticButton";
 
 function Odometer({ value }: { value: number }) {
   const d = String(value).split("");
@@ -164,11 +163,6 @@ export default function AnimatedPricing() {
           </tbody>
         </table>
       </div>
-
-      <div className="h-8" />
-      <MagneticButton href={LOGIN_URL}>
-        <T v={t.start} />
-      </MagneticButton>
     </section>
   );
 }
