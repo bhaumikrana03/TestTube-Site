@@ -26,13 +26,8 @@ export default function IntroSplash({
   );
 
   useEffect(() => {
-    const isStandalone =
-      window.matchMedia("(display-mode: standalone)").matches ||
-      ("standalone" in navigator && Boolean((navigator as { standalone?: boolean }).standalone));
-
     if (
       playedPages.has(splashKey) ||
-      isStandalone ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
       playedPages.add(splashKey);

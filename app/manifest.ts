@@ -4,14 +4,14 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "TestTube",
     short_name: "TestTube",
-    description: "Bilingual mock tests for Indian government exams",
+    description: "Exam-pattern mock tests and analytics in English and Hindi.",
     start_url: "/",
     display: "standalone",
-    background_color: "#0A0A0C",
-    theme_color: "#0A0A0C",
+    background_color: "#FFFFFF",
+    theme_color: "#FFFFFF",
     icons: [
       {
-        src: "/logo-dark.png",
+        src: "/logo.png",
         sizes: "512x512",
         type: "image/png",
       },
