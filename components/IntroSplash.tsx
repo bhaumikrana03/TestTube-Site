@@ -5,6 +5,7 @@ const playedPages = new Set<string>();
 
 type IntroSplashProps = {
   text?: string;
+  subtitle?: string;
   splashKey?: string;
   showLogo?: boolean;
   brandAccent?: boolean;
@@ -13,6 +14,7 @@ type IntroSplashProps = {
 
 export default function IntroSplash({
   text = "TestTube",
+  subtitle = "A product of Baba Enterprise",
   splashKey = "home",
   showLogo = true,
   brandAccent = true,
@@ -44,7 +46,7 @@ export default function IntroSplash({
     const charDelay = Math.min(75, Math.max(42, Math.round(780 / text.length)));
     const typingDuration = text.length * charDelay;
     const glowAt = typeStart + typingDuration + 120;
-    const exitAt = glowAt + 1200;
+    const exitAt = glowAt + (subtitle ? 1500 : 1200);
     const doneAt = exitAt + 850;
 
     const typeStartTimer = setTimeout(() => {
@@ -76,7 +78,7 @@ export default function IntroSplash({
       clearTimeout(exitTimer);
       clearTimeout(doneTimer);
     };
-  }, [text, splashKey, showLogo, onReveal]);
+  }, [text, subtitle, splashKey, showLogo, onReveal]);
 
   if (phase === "done") return null;
 
@@ -110,25 +112,39 @@ export default function IntroSplash({
           </div>
         )}
 
-        <div
-          className={`relative whitespace-nowrap font-bold tracking-[-0.03em] ${
-            isLongTitle ? "text-2xl sm:text-4xl md:text-5xl" : "text-4xl sm:text-6xl"
-          }`}
-        >
-          <span className="invisible select-none">{text}</span>
-          <span className="absolute inset-0 flex items-center">
-            {brandAccent ? (
-              <>
-                <span>{typed.slice(0, 4)}</span>
-                <span style={{ color: "var(--accent)" }}>{typed.slice(4)}</span>
-              </>
-            ) : (
-              <span>{typed}</span>
-            )}
-            {phase === "typing" && (
-              <span className="splash-caret ml-0.5 inline-block h-[0.88em] w-[2px] rounded-full" />
-            )}
-          </span>
+        <div className="flex flex-col items-center gap-2">
+          <div
+            className={`relative whitespace-nowrap font-bold tracking-[-0.03em] ${
+              isLongTitle ? "text-2xl sm:text-4xl md:text-5xl" : "text-4xl sm:text-6xl"
+            }`}
+          >
+            <span className="invisible select-none">{text}</span>
+            <span className="absolute inset-0 flex items-center">
+              {brandAccent ? (
+                <>
+                  <span>{typed.slice(0, 4)}</span>
+                  <span style={{ color: "var(--accent)" }}>{typed.slice(4)}</span>
+                </>
+              ) : (
+                <span>{typed}</span>
+              )}
+              {phase === "typing" && (
+                <span className="splash-caret ml-0.5 inline-block h-[0.88em] w-[2px] rounded-full" />
+              )}
+            </span>
+          </div>
+
+          {subtitle && (
+            <p
+              className={`text-xs font-medium tracking-[0.06em] transition-all duration-700 ease-out sm:text-sm ${
+                glowing
+                  ? "translate-y-0 opacity-75 blur-0"
+                  : "translate-y-2.5 opacity-0 blur-[3px]"
+              }`}
+            >
+              {subtitle}
+            </p>
+          )}
         </div>
       </div>
     </div>
