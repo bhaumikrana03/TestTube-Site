@@ -24,7 +24,15 @@ export default function IntroSplash({
   );
 
   useEffect(() => {
-    if (playedPages.has(splashKey) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const isStandalone =
+      window.matchMedia("(display-mode: standalone)").matches ||
+      ("standalone" in navigator && Boolean((navigator as { standalone?: boolean }).standalone));
+
+    if (
+      playedPages.has(splashKey) ||
+      isStandalone ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
       playedPages.add(splashKey);
       setPhase("done");
       onReveal?.();
@@ -83,7 +91,6 @@ export default function IntroSplash({
         phase === "exit" ? "splash-exit pointer-events-none" : ""
       }`}
     >
-      {/* Soft, eye-pleasant circular golden wash spreading evenly across the page */}
       <div className={`splash-gold-aura pointer-events-none absolute ${glowing ? "is-glowing" : ""}`} />
 
       <div
@@ -96,12 +103,13 @@ export default function IntroSplash({
             <img
               src="/logo.png"
               alt="TestTube"
+              width={80}
+              height={80}
               className="h-16 w-16 rounded-2xl object-contain sm:h-20 sm:w-20"
             />
           </div>
         )}
 
-        {/* Fixed-width invisible spacer prevents sideways shift while typing */}
         <div
           className={`relative whitespace-nowrap font-bold tracking-[-0.03em] ${
             isLongTitle ? "text-2xl sm:text-4xl md:text-5xl" : "text-4xl sm:text-6xl"

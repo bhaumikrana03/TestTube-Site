@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useState } from "react";
 import { ChevronDown } from "lucide-react";
-import { faqs, liveExams, nextExams, t, LOGIN_URL, type L } from "@/lib/content";
+import { APP_BASE_URL, faqs, liveExams, nextExams, t, LOGIN_URL, type L } from "@/lib/content";
 import { T } from "./BilingualText";
 import Shell from "./Shell";
 import IntroSplash from "./IntroSplash";
@@ -9,10 +9,8 @@ import MagneticButton from "./MagneticButton";
 import ScrollPhoneShowcase from "./ScrollPhoneShowcase";
 import SpotlightBento from "./SpotlightBento";
 import AnimatedPricing from "./AnimatedPricing";
-import InstallAppModal from "./InstallAppModal";
 
 export default function Site({ visits, liveExams: fetched }: { visits: number | null; liveExams: string[] }) {
-  const [modal, setModal] = useState(false);
   const [filter, setFilter] = useState(0);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [revealed, setRevealed] = useState(false);
@@ -45,7 +43,7 @@ export default function Site({ visits, liveExams: fetched }: { visits: number | 
               <MagneticButton href={LOGIN_URL}>
                 <T v={t.start} />
               </MagneticButton>
-              <MagneticButton ghost onClick={() => setModal(true)}>
+              <MagneticButton ghost href={APP_BASE_URL}>
                 <T v={t.install} />
               </MagneticButton>
             </div>
@@ -156,14 +154,13 @@ export default function Site({ visits, liveExams: fetched }: { visits: number | 
               <MagneticButton href={LOGIN_URL}>
                 <T v={t.start} />
               </MagneticButton>
-              <MagneticButton ghost onClick={() => setModal(true)}>
+              <MagneticButton ghost href={APP_BASE_URL}>
                 <T v={t.install} />
               </MagneticButton>
             </div>
           </div>
         </section>
       </main>
-      <InstallAppModal open={modal} onClose={() => setModal(false)} />
     </Shell>
   );
 }
