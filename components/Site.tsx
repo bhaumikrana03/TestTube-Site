@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useState } from "react";
 import { ChevronDown } from "lucide-react";
-import { APP_BASE_URL, faqs, liveExams, nextExams, t, LOGIN_URL, type L } from "@/lib/content";
+import { faqs, liveExams, nextExams, t, LOGIN_URL, type L } from "@/lib/content";
 import { T } from "./BilingualText";
 import Shell from "./Shell";
 import IntroSplash from "./IntroSplash";
@@ -43,7 +43,7 @@ export default function Site({ visits, liveExams: fetched }: { visits: number | 
               <MagneticButton href={LOGIN_URL}>
                 <T v={t.start} />
               </MagneticButton>
-              <MagneticButton ghost href={APP_BASE_URL}>
+              <MagneticButton ghost href={`${LOGIN_URL}?install=1`}>
                 <T v={t.install} />
               </MagneticButton>
             </div>
@@ -154,7 +154,7 @@ export default function Site({ visits, liveExams: fetched }: { visits: number | 
               <MagneticButton href={LOGIN_URL}>
                 <T v={t.start} />
               </MagneticButton>
-              <MagneticButton ghost href={APP_BASE_URL}>
+              <MagneticButton ghost href={`${LOGIN_URL}?install=1`}>
                 <T v={t.install} />
               </MagneticButton>
             </div>
