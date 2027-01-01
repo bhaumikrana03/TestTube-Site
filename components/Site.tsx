@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useState } from "react";
+import { motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { faqs, liveExams, nextExams, t, LOGIN_URL, type L } from "@/lib/content";
 import { T } from "./BilingualText";
@@ -61,20 +62,33 @@ export default function Site({ visits, liveExams: fetched }: { visits: number | 
           <h2 className="mx-auto max-w-3xl text-balance text-3xl font-bold tracking-tight md:text-5xl">
             <T v={t.examH} />
           </h2>
-          <div className="my-8 flex justify-center gap-1.5 sm:gap-2">
+
+          {/* Tap pill glide on exam filters */}
+          <div className="my-8 inline-flex items-center gap-1 rounded-full p-1 glass-pill">
             {t.filters.map((f, i) => (
               <button
                 key={f[0]}
+                type="button"
                 onClick={() => setFilter(i)}
                 aria-pressed={filter === i}
-                className={`min-h-[44px] whitespace-nowrap rounded-full px-3 text-xs sm:px-4 sm:text-sm ${
-                  filter === i ? "bg-fg text-bg" : "border border-line"
+                className={`relative min-h-[36px] whitespace-nowrap rounded-full px-3.5 text-xs font-medium transition-colors sm:px-4 sm:text-sm ${
+                  filter === i ? "text-bg" : "text-mute hover:text-fg"
                 }`}
               >
-                <T v={f} />
+                {filter === i && (
+                  <motion.span
+                    layoutId="exam-filter-pill"
+                    transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                    className="absolute inset-0 rounded-full bg-fg shadow-sm"
+                  />
+                )}
+                <span className="relative z-10">
+                  <T v={f} />
+                </span>
               </button>
             ))}
           </div>
+
           <ul className="flex flex-wrap justify-center gap-2 text-xs sm:gap-3 sm:text-sm">
             {exams.map(([e, on]) => (
               <li

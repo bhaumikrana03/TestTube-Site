@@ -226,6 +226,7 @@ export default function ScrollPhoneShowcase() {
   ][lang];
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   useMotionValueEvent(scrollYProgress, "change", (p) => setStep(Math.min(2, Math.floor(p * 3))));
+
   return (
     <section id="showcase" className="py-12 md:py-16">
       <h2 className="mx-auto max-w-2xl px-5 text-center text-3xl font-bold tracking-tight md:text-5xl">
@@ -234,6 +235,7 @@ export default function ScrollPhoneShowcase() {
       <p className="mt-2.5 text-center text-xs text-mute">
         <T v={t.sample} />
       </p>
+
       <div ref={ref} className="hidden h-[300vh] md:block">
         <div className="sticky top-0 mx-auto grid h-screen max-w-5xl grid-cols-2 items-center gap-10 px-5">
           <div className="space-y-8">
@@ -261,19 +263,31 @@ export default function ScrollPhoneShowcase() {
           </div>
         </div>
       </div>
+
+      {/* Mobile: Slimmer Liquid Glass + Tap Pill Glide */}
       <div className="mt-6 px-4 md:hidden">
-        <div className="mx-auto grid max-w-sm grid-cols-3 gap-2">
+        <div className="glass-pill mx-auto grid max-w-xs grid-cols-3 gap-1 rounded-full p-1">
           {short.map((x, i) => (
-            <button
+            <motion.button
               key={i}
+              type="button"
               onClick={() => setTab(i)}
               aria-pressed={tab === i}
-              className={`min-h-[44px] rounded-full border text-sm ${
-                tab === i ? "border-red bg-red text-white" : "border-line"
+              whileTap={{ scaleX: 1.04, scaleY: 0.9 }}
+              transition={{ type: "spring", stiffness: 500, damping: 24 }}
+              className={`relative flex h-9 items-center justify-center rounded-full text-xs font-semibold transition-colors ${
+                tab === i ? "text-white" : "text-mute hover:text-fg"
               }`}
             >
-              {x}
-            </button>
+              {tab === i && (
+                <motion.span
+                  layoutId="showcase-tab-pill"
+                  className="glass-red absolute inset-0 rounded-full"
+                  transition={{ type: "spring", stiffness: 420, damping: 30 }}
+                />
+              )}
+              <span className="relative z-10">{x}</span>
+            </motion.button>
           ))}
         </div>
         <div className="mx-auto my-4 min-h-24 max-w-sm text-center">

@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { MotionConfig } from "framer-motion";
+import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import Lenis from "lenis";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { t, LOGIN_URL } from "@/lib/content";
@@ -18,7 +18,7 @@ const Logo = ({ small }: { small?: boolean }) => (
         alt=""
         width={40}
         height={40}
-        className={`logo-${m} shrink-0 ${small ? "h-7 w-7" : "h-9 w-9 sm:h-10 sm:w-10"}`}
+        className={`logo-${m} shrink-0 ${small ? "h-7 w-7" : "h-8 w-8 sm:h-9 sm:w-9"}`}
       />
     ))}
   </>
@@ -28,16 +28,57 @@ export default function Shell({ children }: { children: React.ReactNode }) {
   const home = usePathname() === "/";
   const [light, setLight] = useState(false);
   const [active, setActive] = useState("");
+
   useEffect(() => {
     setLight(document.documentElement.dataset.theme === "light" || localStorage.getItem("theme") === "light");
   }, []);
+
   useEffect(() => {
     document.documentElement.dataset.theme = light ? "light" : "dark";
   }, [light]);
-  const toggle = () => {
-    localStorage.setItem("theme", light ? "dark" : "light");
-    setLight(!light);
+
+  const toggle = (e: React.MouseEvent<HTMLButtonElement>) => {
+    const nextLight = !light;
+    const apply = () => {
+      localStorage.setItem("theme", nextLight ? "light" : "dark");
+      document.documentElement.dataset.theme = nextLight ? "light" : "dark";
+      setLight(nextLight);
+    };
+
+    const doc = document as Document & {
+      startViewTransition?: (cb: () => void) => { ready: Promise<void> };
+    };
+
+    if (!doc.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      apply();
+      return;
+    }
+
+    const x = e.clientX || window.innerWidth / 2;
+    const y = e.clientY || 0;
+    const endRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+
+    const transition = doc.startViewTransition(apply);
+    transition.ready.then(() => {
+      document.documentElement.animate(
+        {
+          clipPath: [
+            `circle(0px at ${x}px ${y}px)`,
+            `circle(${endRadius}px at ${x}px ${y}px)`,
+          ],
+        },
+        {
+          duration: 520,
+          easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+          pseudoElement: "::view-transition-new(root)",
+        }
+      );
+    });
   };
+
   useEffect(() => {
     const io = new IntersectionObserver(
       (es) => es.forEach((e) => setActive((a) => (e.isIntersecting ? e.target.id : a === e.target.id ? "" : a))),
@@ -59,9 +100,11 @@ export default function Shell({ children }: { children: React.ReactNode }) {
       lenis?.destroy();
     };
   }, []);
+
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const bar = useRef<HTMLElement>(null);
+
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
     const outside = (e: PointerEvent) => {
@@ -80,6 +123,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
       removeEventListener("keydown", esc);
     };
   }, []);
+
   const links = t.nav.map(([id, v]) => (
     <a
       key={id}
@@ -91,11 +135,31 @@ export default function Shell({ children }: { children: React.ReactNode }) {
       <T v={v} />
     </a>
   ));
+
   const theme = (
-    <button onClick={toggle} aria-label="Toggle light or dark theme" className="grid h-11 w-11 place-items-center text-mute">
-      {light ? <Moon size={16} /> : <Sun size={16} />}
-    </button>
+    <motion.button
+      type="button"
+      onClick={toggle}
+      whileTap={{ scaleX: 0.86, scaleY: 0.82 }}
+      transition={{ type: "spring", stiffness: 500, damping: 24 }}
+      aria-label="Toggle light or dark theme"
+      className="grid h-9 w-9 place-items-center rounded-full text-mute transition-colors hover:bg-fg/5 hover:text-fg"
+    >
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={light ? "moon" : "sun"}
+          initial={{ rotate: -60, scale: 0.5, opacity: 0 }}
+          animate={{ rotate: 0, scale: 1, opacity: 1 }}
+          exit={{ rotate: 60, scale: 0.5, opacity: 0 }}
+          transition={{ duration: 0.2 }}
+          className="grid place-items-center"
+        >
+          {light ? <Moon size={16} /> : <Sun size={16} />}
+        </motion.span>
+      </AnimatePresence>
+    </motion.button>
   );
+
   return (
     <LangProvider>
       <MotionConfig reducedMotion="user">
@@ -108,11 +172,11 @@ export default function Shell({ children }: { children: React.ReactNode }) {
           />
           <header
             ref={bar}
-            className="fixed inset-x-3 top-3 z-40 mx-auto flex max-w-5xl items-center justify-between gap-1 rounded-full border border-line bg-bg/85 px-2.5 py-1.5 backdrop-blur-xl sm:px-3"
+            className="fixed inset-x-3 top-3 z-40 mx-auto flex max-w-5xl items-center justify-between gap-1 rounded-full border border-line bg-bg/80 px-2.5 py-1.5 backdrop-blur-xl sm:px-3"
           >
             <Link
               href="/"
-              className="flex min-h-[44px] shrink-0 items-center gap-1.5 text-base font-bold tracking-tight sm:gap-2 sm:text-lg"
+              className="flex min-h-[40px] shrink-0 items-center gap-1.5 text-base font-bold tracking-tight sm:gap-2 sm:text-lg"
             >
               <Logo />
               <span>
@@ -120,33 +184,46 @@ export default function Shell({ children }: { children: React.ReactNode }) {
               </span>
             </Link>
             <nav className="hidden gap-2 text-sm text-mute md:flex">{links}</nav>
-            <div className="flex items-center gap-0.5 sm:gap-2">
+            <div className="flex items-center gap-1 sm:gap-2">
               <div className="hidden md:block">{theme}</div>
-              <div className="flex origin-right scale-[0.86] items-center gap-1.5 sm:scale-100 sm:gap-2">
+              <div className="flex items-center gap-1.5 sm:gap-2">
                 <LangToggle />
                 <MagneticButton small href={LOGIN_URL}>
                   <T v={t.signIn} />
                 </MagneticButton>
               </div>
-              <button
+              <motion.button
+                type="button"
+                whileTap={{ scale: 0.88 }}
                 onClick={() => setOpen(!open)}
                 aria-expanded={open}
                 aria-controls="menu"
                 aria-label="Menu"
-                className="grid h-10 w-9 place-items-center md:hidden"
+                className="grid h-9 w-9 place-items-center rounded-full md:hidden"
               >
-                {open ? <X size={20} /> : <Menu size={20} />}
-              </button>
+                {open ? <X size={19} /> : <Menu size={19} />}
+              </motion.button>
             </div>
-            {open && (
-              <nav
-                id="menu"
-                className="absolute right-0 top-full mt-2 flex w-56 flex-col rounded-2xl border border-line bg-bg p-2 shadow-xl md:hidden"
-              >
-                {links}
-                <div className="border-t border-line">{theme}</div>
-              </nav>
-            )}
+
+            {/* Origin-aware mobile menu */}
+            <AnimatePresence>
+              {open && (
+                <motion.nav
+                  id="menu"
+                  initial={{ opacity: 0, scale: 0.88, y: -8 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.9, y: -6 }}
+                  transition={{ type: "spring", stiffness: 420, damping: 28 }}
+                  className="glass-pill absolute right-0 top-full mt-2 flex w-56 origin-top-right flex-col rounded-2xl p-2 shadow-2xl md:hidden"
+                >
+                  {links}
+                  <div className="mt-1 flex items-center justify-between border-t border-line px-2 pt-2">
+                    <span className="text-xs text-mute">Theme</span>
+                    {theme}
+                  </div>
+                </motion.nav>
+              )}
+            </AnimatePresence>
           </header>
           {children}
           <footer className="mx-auto flex max-w-5xl flex-col items-start gap-6 break-words px-5 py-8 text-sm text-mute sm:flex-row sm:items-center sm:justify-between">
