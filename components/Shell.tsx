@@ -170,6 +170,19 @@ export default function Shell({ children }: { children: React.ReactNode }) {
               scrolled ? "opacity-100" : "opacity-0"
             }`}
           />
+          <AnimatePresence>
+            {open && (
+              <motion.div
+                aria-hidden
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2 }}
+                onClick={() => setOpen(false)}
+                className="fixed inset-0 z-[35] bg-black/45 backdrop-blur-[2px] md:hidden"
+              />
+            )}
+          </AnimatePresence>
           <header
             ref={bar}
             className="fixed inset-x-3 top-3 z-40 mx-auto flex max-w-5xl items-center justify-between gap-1 rounded-full border border-line bg-bg/80 px-2.5 py-1.5 backdrop-blur-xl sm:px-3"
@@ -214,7 +227,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.9, y: -6 }}
                   transition={{ type: "spring", stiffness: 420, damping: 28 }}
-                  className="glass-pill absolute right-0 top-full mt-2 flex w-56 origin-top-right flex-col rounded-2xl p-2 shadow-2xl md:hidden"
+                  className="glass-menu absolute right-0 top-full mt-2 flex w-56 origin-top-right flex-col rounded-2xl p-2 md:hidden"
                 >
                   {links}
                   <div className="mt-1 flex items-center justify-between border-t border-line px-2 pt-2">
